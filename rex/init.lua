@@ -34,12 +34,13 @@
 -- Reload (server machine, symlink in place):
 --   rex config reload
 --
--- Layout (flat -- only siblings are documented, so no subdirectories):
+-- Layout (dotted requires map to subfolders):
 --   init.lua            this entry point (requires only, no bindings)
 --   helpers.lua         shared code: apply_client_settings(SETTINGS)
 --   keybindings.lua     the complete keymap (rex.bind + explicit unbinds)
---   client_settings.lua client settings as a data list + apply_settings
+--   settings/init.lua   imports settings/*.lua, flattens GROUPS, + apply_settings
+--   settings/*.lua      one module per Settings screen (returns groups)
 
 require("helpers")
-require("client_settings")
+require("settings")
 require("keybindings")
