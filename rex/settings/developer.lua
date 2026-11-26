@@ -1,5 +1,4 @@
--- rex/settings/developer.lua -- Developer settings.
--- Wired up by settings/init.lua.
+-- Settings > Developer.
 
 return {
     { action = "client.setting.developer.mode.enabled", args = { value = true } }, -- rex.developer-mode-enabled = true in app defaults

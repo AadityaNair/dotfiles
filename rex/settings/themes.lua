@@ -1,5 +1,4 @@
--- rex/settings/themes.lua -- Themes settings.
--- Wired up by settings/init.lua.
+-- Settings > Themes.
 
 return {
     -- Dark id custom-3D51F411-… = flexoki-dark.

@@ -1,5 +1,4 @@
--- rex/settings/notifications.lua -- Notifications settings.
--- Wired up by settings/init.lua.
+-- Settings > Notifications.
 
 return {
     -- In-App + macOS.

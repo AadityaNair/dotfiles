@@ -1,5 +1,4 @@
--- rex/settings/remote_hosts.lua -- Remote Hosts settings.
--- Wired up by settings/init.lua.
+-- Settings > Remote Hosts.
 
 return {
     -- SSH (agent: system|secretive|1password|bitwarden|yubikey_agent|gpg_agent|custom).

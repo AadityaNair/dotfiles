@@ -1,5 +1,4 @@
--- rex/settings/interface.lua -- Interface settings.
--- Wired up by settings/init.lua.
+-- Settings > Interface.
 
 return {
     -- Appearance (scheme: auto|light|dark; style: glass|classic).

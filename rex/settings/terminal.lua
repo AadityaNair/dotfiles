@@ -1,5 +1,4 @@
--- rex/settings/terminal.lua -- Terminal settings.
--- Wired up by settings/init.lua.
+-- Settings > Terminal.
 
 return {
     -- Typography / Advanced Fonts (bold_italic: both|bold_only|italic_only|neither).
