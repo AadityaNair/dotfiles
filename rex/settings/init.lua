@@ -5,9 +5,9 @@
 --
 -- There is NO client.setup() table. Appearance, theme, font, padding etc.
 -- are client *actions* (client.setting.*, client.theme.*, …). Each
--- settings/*.lua file returns an array of groups
--- ({ name, title, settings }), this file flattens them into SETTINGS and
--- applies them in apply_settings below. Run it with the bound key, or:
+-- settings/*.lua file returns a plain list of settings, this file flattens
+-- them into SETTINGS and applies them in apply_settings below. Run it with
+-- the bound key, or:
 --   rex do apply_settings
 -- (needs a connected client with Remote Control on -- it is on here).
 --
@@ -19,7 +19,8 @@
 -- "default, verify in Settings UI".
 -- Arg shapes verified against the actions JSON.
 
--- Ordered: one module per Settings screen.
+-- Ordered: one module per Settings screen. Each module returns a plain
+-- list of settings.
 local SETTINGS = {}
 for _, mod in ipairs({
     "settings.notifications",
@@ -29,10 +30,8 @@ for _, mod in ipairs({
     "settings.remote_hosts",
     "settings.developer",
 }) do
-    for _, group in ipairs(require(mod)) do
-        for _, s in ipairs(group.settings) do
-            SETTINGS[#SETTINGS + 1] = s
-        end
+    for _, s in ipairs(require(mod)) do
+        SETTINGS[#SETTINGS + 1] = s
     end
 end
 
