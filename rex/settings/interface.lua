@@ -3,10 +3,10 @@
 
 return {
     -- Appearance (scheme: auto|light|dark; style: glass|classic).
-    { action = "client.setting.interface.appearance.scheme", args = { value = "auto" } }, -- default, verify in Settings UI
-    { action = "client.setting.interface.appearance.style", args = { value = "glass" } }, -- default, verify in Settings UI
+    { action = "client.setting.interface.appearance.scheme", args = { value = "auto" } },
+    { action = "client.setting.interface.appearance.style", args = { value = "glass" } },
     { action = "client.setting.interface.appearance.tint", args = { value = true } }, -- default (Workspace.interfaceStyle = useTheme), verify
-    { action = "client.setting.interface.appearance.glass", args = { value = false } }, -- default, verify in Settings UI
+    { action = "client.setting.interface.appearance.glass", args = { value = false } },
 
     -- Toolbar / Tabs.
     { action = "client.setting.interface.toolbar.layout", args = { value = "above" } }, -- Workspace.tabBarEdge = top
@@ -26,8 +26,8 @@ return {
 
     -- Active Pane.
     { action = "client.setting.interface.active_panes.active_border", args = { value = true } }, -- Workspace.showsActivePaneBorder = 1
-    { action = "client.setting.interface.active_panes.active_border_color", args = { value = "accent" } }, -- default, verify in Settings UI
-    { action = "client.setting.interface.active_panes.active_border_opacity", args = { value = 1 } }, -- default, verify in Settings UI
+    { action = "client.setting.interface.active_panes.active_border_color", args = { value = "accent" } },
+    { action = "client.setting.interface.active_panes.active_border_opacity", args = { value = 1 } },
     { action = "client.setting.interface.active_panes.active_border_animation", args = { value = "fade" } }, -- Workspace.activePaneBorderTransition
     { action = "client.setting.interface.active_panes.fade", args = { value = "off" } }, -- Workspace.inactivePaneFadeMode = none
     { action = "client.setting.interface.active_panes.inactive_window", args = { value = false } }, -- Workspace.usesStandardInactiveWindowPaneStyles = 0
@@ -35,16 +35,16 @@ return {
     -- Splits & Focus / Gestures / Animation.
     { action = "client.setting.interface.splits_focus.autobalance", args = { value = true } }, -- Workspace.balancesSplitsOnCreation = 1
     { action = "client.setting.interface.splits_focus.focus_follows_mouse", args = { value = true } }, -- Workspace.focusFollowsMouse = 1
-    { action = "client.setting.interface.gestures.use_gestures", args = { value = true } }, -- default, verify in Settings UI
+    { action = "client.setting.interface.gestures.use_gestures", args = { value = true } },
     { action = "client.setting.interface.animation.style", args = { value = "natural" } }, -- Workspace.animationStyle
 
     -- Window (sidebar_text_size is points; swipe: swipe|option_swipe|off).
-    { action = "client.setting.interface.window.sidebar_text_size", args = { value = 13 } }, -- default, verify in Settings UI
-    { action = "client.setting.interface.window.window_width", args = { value = true } }, -- default, verify in Settings UI
-    { action = "client.setting.interface.window.sidebar_swipe", args = { value = "swipe" } }, -- default, verify in Settings UI
+    { action = "client.setting.interface.window.sidebar_text_size", args = { value = 13 } },
+    { action = "client.setting.interface.window.window_width", args = { value = true } },
+    { action = "client.setting.interface.window.sidebar_swipe", args = { value = "swipe" } },
 
     -- App Icon / Launch.
     { action = "client.setting.interface.app_icon.selection", args = { value = "shell" } }, -- Workspace.appIcon = shell
-    { action = "client.setting.interface.app_icon.show_app_icon", args = { value = "dock_and_menu_bar" } }, -- default, verify in Settings UI
-    { action = "client.setting.interface.launch.show_window", args = { value = true } }, -- default, verify in Settings UI
+    { action = "client.setting.interface.app_icon.show_app_icon", args = { value = "dock_and_menu_bar" } },
+    { action = "client.setting.interface.launch.show_window", args = { value = true } },
 }

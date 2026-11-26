@@ -15,8 +15,8 @@
 --   rex -C Darkstar actions --json   (Rex 0.1.0-preview.35).
 -- Every value is either the CURRENT LIVE value picked up from this Mac
 -- (defaults read com.superlogical.rex, Workspace.* keys -- noted per entry)
--- or, where the value is not stored in defaults, the factory default marked
--- "default, verify in Settings UI".
+-- or a factory-default guess (entries with no Workspace.* note -- verify
+-- those in Settings UI before applying to a fresh machine).
 -- Arg shapes verified against the actions JSON.
 
 -- Ordered: one module per Settings screen. Each module returns a plain
