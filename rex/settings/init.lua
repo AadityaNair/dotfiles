@@ -51,7 +51,7 @@ rex.action({
     description = "Queues every entry in settings/ (see settings/init.lua).",
     category = "Settings",
     keywords = "settings apply pinned client",
-    run = function(_ctx, _args)
+    run = function(_, _)
         -- Must queue inside run (or another client context): rex.client.queue
         -- needs the client that ran the action. Raises on the first failure
         -- (unknown action, no client), so a half-applied list is loud.
