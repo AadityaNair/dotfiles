@@ -71,7 +71,10 @@ rex.bind("alt+p", "pane.copy_mode.enter")
 rex.bind(leader("["), "pane.copy_mode.enter")
 rex.bind(leader("]"), "pane.paste")
 
--- Applies the SETTINGS list in client_settings.lua.
+-- Quick terminal (F10 is the shipped global summon key; this is a leader alias).
+rex.bind(leader("q"), "client.quick_terminal.toggle")
+
+-- Applies the settings in settings/.
 rex.bind(leader("shift+a"), "apply_settings")
 
 -- DISABLED DEFAULTS.

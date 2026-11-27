@@ -22,6 +22,7 @@ local SETTINGS = {}
 for _, mod in ipairs({
     "settings.notifications",
     "settings.interface",
+    "settings.quick_terminal",
     "settings.themes",
     "settings.terminal",
     "settings.remote_hosts",
