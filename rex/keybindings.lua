@@ -243,8 +243,11 @@ rex.bind(leader("ctrl+r"), "client.server.restart")
 -- Quick terminal (F10 is the shipped global summon key; this is a leader alias).
 rex.bind(leader("q"), "client.quick_terminal.toggle")
 
--- Applies the settings in settings/.
-rex.bind(leader("shift+a"), "apply_settings")
+-- Applies the settings in settings/ (only bound when APPLY_CLIENT_SETTINGS
+-- in init.lua is true; without settings/ the action does not exist).
+if APPLY_CLIENT_SETTINGS then
+    rex.bind(leader("shift+a"), "apply_settings")
+end
 
 -- DISABLED DEFAULTS.
 -- Nothing is unbound right now, deliberately: every default this file

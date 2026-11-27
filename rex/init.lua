@@ -37,8 +37,18 @@
 -- Layout (dotted requires map to subfolders):
 --   init.lua            this entry point (requires only, no bindings)
 --   keybindings.lua     the complete keymap (rex.bind + explicit unbinds)
---   settings/init.lua   imports settings/*.lua, flattens GROUPS, + apply_settings
---   settings/*.lua      one module per Settings screen (returns groups)
+--   settings/init.lua   imports settings/*.lua, flattens them, + apply_settings
+--   settings/*.lua      one module per Settings screen (plain entry lists)
 
-require("settings")
+-- Master switch for pinned client settings (settings/). When true, settings/
+-- is loaded and leader+shift+a applies all 86 entries to the connected
+-- client. When false, settings/ is skipped entirely: the apply_settings
+-- action and its binding disappear, and reloading never touches client
+-- state. NOTE: nothing can apply at load (rex.client.queue at load is an
+-- error -- no client yet); true arms the machinery, the keypress fires it.
+APPLY_CLIENT_SETTINGS = true
+
+if APPLY_CLIENT_SETTINGS then
+    require("settings")
+end
 require("keybindings")
