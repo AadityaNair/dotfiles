@@ -1,14 +1,21 @@
 -- rex/keybindings.lua -- the complete keymap. Every binding in effect is here.
 -- Docs: /rex/docs/customize/keyboard-shortcuts (rex.bind/unbind),
 --   key-sequences (">" joins sequence keys), key-modes (removed -- no modes).
+-- Valid keys: modifiers (cmd/ctrl/alt/shift) + character or name (enter,
+--   escape, tab, space, backspace, delete, arrows, home/end, pageup/pagedown,
+--   f1-f12). Write shifted keys unshifted: shift+7, not "&".
 --
 -- Priority: client defaults < this file < shortcuts set in the app.
--- Verified: no in-app shortcuts exist (nothing shortcut-shaped in the
--- com.superlogical.rex defaults domain), so this file IS the effective map
--- on top of the client's shipped defaults.
+-- Shortcuts set in the app win, so in-app keys (alt+s session.new, alt+.
+-- pane.zoom, F10 quick terminal, F12 visibility, …) stay live alongside the
+-- leader aliases below. Verified: no unexpected in-app shortcuts beyond
+-- ~/Library/Application Support/com.superlogical.rex/Shortcuts/shortcuts.json.
 -- Debug: rex config check (syntax) + rex -C <label> keymap (merged view).
+--
+-- Conventions: tmux-parity leader ctrl+a (tmux.conf sets prefix C-a).
+-- Single chord outside the leader only where it must win over the terminal
+-- (arrows, font size, find, copy mode, F-keys for app chrome).
 
--- tmux-parity leader: ctrl+a then key (tmux.conf sets prefix C-a).
 local function leader(key)
     return "ctrl+a>" .. key
 end
@@ -18,6 +25,16 @@ rex.bind("ctrl+s", "session.switch")
 rex.bind(leader("s"), "session.switch")
 rex.bind(leader("shift+n"), "session.new")
 rex.bind(leader("shift+4"), "session.rename")
+rex.bind(leader("n"), "session.next")
+rex.bind(leader("p"), "session.previous")
+rex.bind(leader("r"), "session.refresh")
+rex.bind(leader("shift+d"), "session.close")
+rex.bind(leader("shift+u"), "session.undo_close")
+rex.bind(leader("e"), "session.expand")
+rex.bind(leader("shift+e"), "session.collapse")
+rex.bind(leader("shift+c"), "session.collapse_others")
+-- session.new.on_host: skipped (use session.new + client.host.switch).
+-- session.select: skipped (requires a session_id).
 
 -- Tabs (windows in Rex).
 rex.bind(leader("c"), "client.tab.new")
@@ -28,12 +45,35 @@ rex.bind("alt+left", "client.tab.previous")
 rex.bind("alt+right", "client.tab.next")
 rex.bind(leader("alt+h"), "client.tab.move.backward")
 rex.bind(leader("alt+l"), "client.tab.move.forward")
+rex.bind(leader("shift+7"), "client.tab.close")
+rex.bind(leader("shift+w"), "client.tab.close_others")
+rex.bind(leader("1"), "client.tab.goto", { index = 1 })
+rex.bind(leader("2"), "client.tab.goto", { index = 2 })
+rex.bind(leader("3"), "client.tab.goto", { index = 3 })
+rex.bind(leader("4"), "client.tab.goto", { index = 4 })
+rex.bind(leader("5"), "client.tab.goto", { index = 5 })
+rex.bind(leader("6"), "client.tab.goto", { index = 6 })
+rex.bind(leader("7"), "client.tab.goto", { index = 7 })
+rex.bind(leader("8"), "client.tab.goto", { index = 8 })
+rex.bind(leader("9"), "client.tab.goto", { index = 9 })
+rex.bind(leader("shift+m"), "client.tab.move_to_new_window")
+rex.bind(leader("shift+."), "client.tab.move_to_next_session")
+rex.bind(leader("shift+,"), "client.tab.move_to_previous_session")
+rex.bind(leader("m"), "client.tab.mute")
+rex.bind(leader("shift+r"), "client.tab.unread")
+-- client.tab.move up/down: skipped (layout-dependent; backward/forward above
+-- follow the toolbar layout).
 
--- Panes.
-rex.bind(leader("shift+5"), "pane.split", { direction = "right" })
-rex.bind(leader("\\"), "pane.split", { direction = "right" })
-rex.bind(leader("-"), "pane.split", { direction = "down" })
-rex.bind(leader("shift+'"), "pane.split", { direction = "down" })
+-- Panes: splits.
+rex.bind(leader("shift+5"), "pane.split.right")
+rex.bind(leader("\\"), "pane.split.right")
+rex.bind(leader("-"), "pane.split.down")
+rex.bind(leader("shift+'"), "pane.split.down")
+rex.bind(leader("shift+\\"), "pane.split.left")
+rex.bind(leader("shift+-"), "pane.split.up")
+rex.bind(leader("a"), "pane.split.auto")
+
+-- Panes: focus + move.
 rex.bind(leader("left"), "pane.focus.left")
 rex.bind(leader("right"), "pane.focus.right")
 rex.bind(leader("up"), "pane.focus.up")
@@ -42,7 +82,16 @@ rex.bind("shift+left", "pane.focus.left")
 rex.bind("shift+right", "pane.focus.right")
 rex.bind("shift+up", "pane.focus.up")
 rex.bind("shift+down", "pane.focus.down")
+rex.bind(leader("shift+left"), "pane.move.left")
+rex.bind(leader("shift+right"), "pane.move.right")
+rex.bind(leader("shift+up"), "pane.move.up")
+rex.bind(leader("shift+down"), "pane.move.down")
+rex.bind(leader("o"), "pane.focus_next")
+rex.bind(leader("shift+o"), "pane.focus_previous")
+
+-- Panes: close / zoom / balance / resize.
 rex.bind(leader("x"), "pane.close")
+rex.bind(leader("shift+x"), "pane.close_others")
 rex.bind(leader("z"), "pane.zoom")
 rex.bind(leader("="), "pane.balance")
 -- Resize without a mode: leader+alt+arrows, shift for bigger steps.
@@ -55,21 +104,134 @@ rex.bind(leader("alt+shift+right"), "pane.resize", { direction = "right", amount
 rex.bind(leader("alt+shift+up"), "pane.resize", { direction = "up", amount = 15 })
 rex.bind(leader("alt+shift+down"), "pane.resize", { direction = "down", amount = 15 })
 
--- Font size + find (direct binds to client actions, no custom action needed).
-rex.bind("cmd+=", "client.font.increase")
-rex.bind("cmd+-", "client.font.decrease")
-rex.bind("cmd+0", "client.font.reset")
-rex.bind("shift+cmd+e", "client.find.open")
+-- Panes: floating.
+rex.bind(leader("f"), "pane.new_floating")
+rex.bind(leader("shift+f"), "pane.float")
+rex.bind(leader("0"), "pane.minimize_floating")
+rex.bind(leader("shift+0"), "pane.minimize_all_floating")
+
+-- Panes: go to / insert / copy / rename.
+rex.bind(leader("g"), "pane.go_to")
+rex.bind(leader("shift+g"), "pane.go_to_directory")
+rex.bind(leader("shift+j"), "pane.move_to_new_tab")
+rex.bind(leader("shift+k"), "pane.move_to_tab")
+rex.bind("copy/;", "pane.copy_mode.find_again", { direction = "same" })
+rex.bind("copy/,", "pane.copy_mode.find_again", { direction = "opposite" })
+rex.bind(leader("v"), "pane.view_activity")
+rex.bind(leader("i"), "pane.insert_path")
+rex.bind(leader("shift+i"), "pane.insert_file")
+rex.bind(leader("shift+p"), "pane.insert_photo")
+rex.bind(leader("y"), "pane.copy")
+rex.bind(leader("shift+y"), "pane.copy_id")
+rex.bind(leader("shift+s"), "pane.select_all")
+rex.bind(leader("."), "pane.rename")
+-- pane.send_key: skipped (per-key escape hatch; e.g. to make cmd+k clear the
+-- screen: rex.bind("cmd+k", "pane.send_key", { key = "ctrl+l" })).
 
 -- Keyboard copy mode (Mac preview.32+): cursor through scrollback with vim
 -- keys, yank without the mouse. Mirrors tmux copy mode: our tmux.conf uses
 -- M-p, universal tmux default is prefix+[ (paste is prefix+]).
--- Inside the mode the client's own keys apply; rebind those with `copy/`
--- bindings here if needed (same pattern as the old resize/ mode), e.g.:
---   rex.bind("copy/j", "pane.copy_mode.move", { to = "down" })
+-- Inside the mode the client's own keys apply; these rebind them here.
 rex.bind("alt+p", "pane.copy_mode.enter")
 rex.bind(leader("["), "pane.copy_mode.enter")
 rex.bind(leader("]"), "pane.paste")
+rex.bind("copy/escape", "pane.copy_mode.exit")
+rex.bind("copy/h", "pane.copy_mode.move", { to = "left" })
+rex.bind("copy/j", "pane.copy_mode.move", { to = "down" })
+rex.bind("copy/k", "pane.copy_mode.move", { to = "up" })
+rex.bind("copy/l", "pane.copy_mode.move", { to = "right" })
+rex.bind("copy/w", "pane.copy_mode.move", { to = "word_forward" })
+rex.bind("copy/b", "pane.copy_mode.move", { to = "word_backward" })
+rex.bind("copy/e", "pane.copy_mode.move", { to = "word_end" })
+rex.bind("copy/0", "pane.copy_mode.move", { to = "line_start" })
+rex.bind("copy/shift+4", "pane.copy_mode.move", { to = "line_end" })
+rex.bind("copy/g", "pane.copy_mode.move", { to = "history_top" })
+rex.bind("copy/shift+g", "pane.copy_mode.move", { to = "history_bottom" })
+rex.bind("copy/v", "pane.copy_mode.select", { mode = "char" })
+rex.bind("copy/shift+v", "pane.copy_mode.select", { mode = "line" })
+rex.bind("copy/y", "pane.copy_mode.yank")
+rex.bind("copy/shift+y", "pane.copy_mode.copy_to_line_end")
+rex.bind("copy/o", "pane.copy_mode.swap_ends")
+rex.bind("copy//", "pane.copy_mode.search", { direction = "forward" })
+rex.bind("copy/shift+/", "pane.copy_mode.search", { direction = "backward" })
+rex.bind("copy/n", "pane.copy_mode.search_again", { direction = "same" })
+rex.bind("copy/shift+n", "pane.copy_mode.search_again", { direction = "opposite" })
+rex.bind("copy/f", "pane.copy_mode.find", { direction = "forward" })
+rex.bind("copy/shift+f", "pane.copy_mode.find", { direction = "backward" })
+rex.bind("copy/t", "pane.copy_mode.find", { direction = "forward", till = true })
+rex.bind("copy/shift+t", "pane.copy_mode.find", { direction = "backward", till = true })
+-- copy_mode.count: skipped (vim counts start at 1-9 but every digit would
+-- need its own binding; type the count is not supported here).
+
+-- Find + scroll + prompts + navigate.
+rex.bind("shift+cmd+e", "client.find.open")
+rex.bind("cmd+g", "client.find.next")
+rex.bind("shift+cmd+g", "client.find.previous")
+rex.bind(leader("u"), "client.scroll.page_up")
+rex.bind(leader("d"), "client.scroll.page_down")
+rex.bind(leader("j"), "client.prompt.next")
+rex.bind(leader("k"), "client.prompt.previous")
+rex.bind(leader("b"), "client.navigate.back")
+rex.bind(leader("shift+b"), "client.navigate.forward")
+
+-- Sidebar.
+rex.bind(leader("`"), "client.sidebar.toggle")
+rex.bind(leader("shift+`"), "client.sidebar.activity.toggle")
+rex.bind(leader("shift+8"), "client.sidebar.activity.by_priority")
+rex.bind(leader("shift+9"), "client.sidebar.activity.by_session")
+rex.bind(leader("shift+/"), "client.sidebar.filter.focus")
+-- client.toolbar.reveal / client.pane_header.reveal: skipped (toolbar is
+-- always shown and headers show on hover in settings/, so there is nothing
+-- hidden to reveal).
+
+-- Theme / appearance / font.
+rex.bind(leader("t"), "client.theme.change")
+rex.bind(leader("ctrl+t"), "client.appearance.switch_mode", { mode = "toggle" })
+rex.bind("cmd+=", "client.font.increase")
+rex.bind("cmd+-", "client.font.decrease")
+rex.bind("cmd+0", "client.font.reset")
+rex.bind(leader("shift+t"), "client.tab_style.toggle")
+-- client.theme.import: skipped (requires a file path).
+
+-- Window.
+rex.bind(leader("w"), "client.window.new")
+rex.bind(leader("shift+q"), "client.window.close")
+rex.bind(leader("shift+enter"), "client.window.fullscreen.toggle")
+
+-- Hosts.
+rex.bind("f11", "client.host.switch")
+rex.bind(leader("shift+h"), "client.host.add")
+rex.bind("f6", "client.host.connect")
+rex.bind("f7", "client.host.disconnect")
+rex.bind("f8", "client.host.forward_port")
+rex.bind("f9", "client.host.remove")
+
+-- Updates.
+rex.bind("f1", "client.update.check")
+rex.bind("f2", "client.update.status")
+rex.bind("f3", "client.update.accept")
+rex.bind("f4", "client.update.accept_when_idle")
+rex.bind("f5", "client.update.install")
+-- client.update.set_automation/set_channel: skipped (one-time setup policy,
+-- also in Settings; binding every level/channel would spend five keys).
+
+-- App info / setup chrome.
+rex.bind(leader("shift+1"), "client.diagnostics")
+rex.bind(leader("shift+2"), "client.debug.copy")
+rex.bind(leader("shift+3"), "client.version.copy")
+rex.bind(leader("shift+6"), "client.agents.setup")
+rex.bind(leader("/"), "client.palette.toggle")
+rex.bind(leader("shift+l"), "client.quick_look")
+rex.bind(leader("'"), "client.close")
+rex.bind(leader(";"), "client.notice.dismiss")
+rex.bind("f12", "client.visibility.toggle")
+rex.bind(leader("ctrl+r"), "client.server.restart")
+-- Skipped setup-time chrome (done once in the app UI, not repeat-use):
+-- client.config.copy_path, client.config.reload, client.onboarding,
+-- client.pair_device, client.permissions, client.shortcuts.edit.
+-- client.mode.enter/exit/exit_all: skipped (key modes were removed).
+-- client.key.forward: skipped (scripting aid for rex.send-key flows).
+-- client.url.open: skipped (requires a URL).
 
 -- Quick terminal (F10 is the shipped global summon key; this is a leader alias).
 rex.bind(leader("q"), "client.quick_terminal.toggle")
