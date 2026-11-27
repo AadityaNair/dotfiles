@@ -6,10 +6,17 @@
 --   f1-f12). Write shifted keys unshifted: shift+7, not "&".
 --
 -- Priority: client defaults < this file < shortcuts set in the app.
--- Shortcuts set in the app win, so in-app keys (alt+s session.new, alt+.
--- pane.zoom, F10 quick terminal, F12 visibility, …) stay live alongside the
--- leader aliases below. Verified: no unexpected in-app shortcuts beyond
--- ~/Library/Application Support/com.superlogical.rex/Shortcuts/shortcuts.json.
+-- Shortcuts set in the app win, so in-app keys stay live alongside the
+-- leader aliases here (both work; nothing below shadows them):
+--   alt+s/r session.new/rename, alt+up/down session.next/previous,
+--   alt+a/w tab.new/rename, alt+right/left tab.next/previous (also bound here),
+--   alt+\/- split.right/down, alt+. zoom, shift+cmd+[ host.switch,
+--   F10 quick terminal summon, F12 visibility (also bound here).
+-- Deliberately NOT rebound here: cmd+t/w/d/n/r etc. were unbound in the app
+-- (see the removals in .../com.superlogical.rex/Shortcuts/shortcuts.json)
+-- so they fall through to the terminal; rebinding them would fight that.
+-- NOTE: f1-f9/f11/f12 below shadow terminal function keys (htop, mc, …).
+-- If that bites, unbind the offending key and use the leader alias instead.
 -- Debug: rex config check (syntax) + rex -C <label> keymap (merged view).
 --
 -- Conventions: tmux-parity leader ctrl+a (tmux.conf sets prefix C-a).
