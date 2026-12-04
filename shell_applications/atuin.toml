@@ -125,6 +125,9 @@ prefers_reduced_motion = true
 [ai]
     enabled = false
 
+[threads]
+    enabled = true
 
 [theme]
     name = "current"
+
