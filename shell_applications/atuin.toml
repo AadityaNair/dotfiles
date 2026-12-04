@@ -95,8 +95,9 @@ prefers_reduced_motion = true
         enabled = true
 
 [daemon]
-    enabled = false  # TODO:
+    enabled = true
     sync_frequency="5m"
+    autostart = true
 # socket_path
 # pidfile_path
 # systemd_socket
