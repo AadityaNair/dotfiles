@@ -29,37 +29,50 @@ local function leader(key)
 end
 
 -- TMUX PARITY (tmux prefix C-a == leader ctrl+a above; tmux -n = bare key).
--- New binds live here, grouped like keybindings.tmux; the rest of this file
--- is unchanged below the divider. Covered elsewhere, not rebound here:
--- bare alt+s/r/a/w/arrows/\/-/. and shift+cmd+[ and F10 via in-app
--- shortcuts (see header); shift+arrows, alt+right/left, F12 also bound
--- below (same action, both work); alt+p / leader+[/] / copy-mode / / n N
--- via their sections below.
--- Divergences a tmux user should know (config cannot override in-app keys):
--- tmux M-Up/M-Down = prev/next session is inverted in-app
--- (alt+up=next, alt+down=previous); tmux prefix+r (reload config) is
--- leader+r = session.refresh here (reload via `rex config reload`);
--- tmux F11 (copy-mode) stays host.switch here (copy-mode via alt+p).
+-- Complete map of keybindings.tmux: bare tmux keys are bound here even when
+-- in-app shortcuts already do the same (same action; both work, app wins).
+-- Leader-only Rex extras stay in their sections below the divider.
+-- Three tmux habits cannot come over (config cannot override in-app keys):
+-- M-Up/M-Down = prev/next session is inverted in-app (alt+up=next,
+-- alt+down=previous); prefix+r (reload config) stays session.refresh on
+-- leader+r (reload via `rex config reload`); F11 (copy-mode) stays
+-- host.switch (copy-mode is alt+p).
 
--- Sessions / prefix.
+-- Sessions.
+rex.bind("alt+s", "session.new") -- tmux M-s; same in-app.
+rex.bind("alt+r", "session.rename") -- tmux M-r; same in-app.
 rex.bind(leader("ctrl+a"), "pane.send_key", { key = "ctrl+a" }) -- tmux send-prefix (prefix C-a twice).
+-- (tmux M-Up/M-Down prev/next: inverted in-app, see note above.)
 
 -- Windows (tabs in Rex).
+rex.bind("alt+a", "client.tab.new") -- tmux M-a; same in-app.
+rex.bind("alt+w", "client.tab.rename") -- tmux M-w; same in-app.
+rex.bind("alt+right", "client.tab.next") -- tmux M-Right; same in-app.
+rex.bind("alt+left", "client.tab.previous") -- tmux M-Left; same in-app.
 rex.bind("shift+f7", "client.tab.move.backward") -- tmux S-F7 swap-window left.
 rex.bind("shift+f9", "client.tab.move.forward") -- tmux S-F9 swap-window right.
 
--- Panes (tmux bare keys already live via in-app: alt+\/- split,
--- shift+arrows focus, alt+. zoom; leader aliases below).
+-- Panes.
+rex.bind("alt+\\", "pane.split.right") -- tmux M-\ split -h; same in-app.
+rex.bind("alt+-", "pane.split.down") -- tmux M-- split -v; same in-app.
+rex.bind("shift+left", "pane.focus.left") -- tmux S-Left; same in-app.
+rex.bind("shift+right", "pane.focus.right") -- tmux S-Right; same in-app.
+rex.bind("shift+up", "pane.focus.up") -- tmux S-Up; same in-app.
+rex.bind("shift+down", "pane.focus.down") -- tmux S-Down; same in-app.
+rex.bind("alt+.", "pane.zoom") -- tmux M-.; same in-app.
+-- (tmux M-] synchronize-panes, M-l next-layout: no Rex equivalent, unbound;
+-- pane.balance below evens splits but is not layout rotation.)
 
 -- Copy mode (tmux copy-mode-vi).
+rex.bind("alt+p", "pane.copy_mode.enter") -- tmux M-p.
 rex.bind("copy/space", "pane.copy_mode.select", { mode = "char" }) -- tmux Space begin-selection.
 rex.bind("copy/ctrl+v", "pane.copy_mode.select", { mode = "block" }) -- tmux v rectangle-toggle (vim blockwise).
 rex.bind("copy/q", "pane.copy_mode.exit") -- tmux q cancel.
 rex.bind("copy/enter", "pane.copy_mode.yank") -- tmux Enter copy-selection-and-cancel.
--- No Rex equivalent (left unbound, upstream default): M-] synchronize-panes,
--- M-l next-layout (pane.balance below evens splits; not the same),
--- M-m mouse toggle, copy-mode marks (m/M), prompts (p/P), refresh (r),
--- M-y/M-Y select-to-prompt, Escape clear-selection (exit above is closest).
+-- (tmux F11 second copy-mode key: kept as host.switch below.)
+-- No Rex equivalent (left unbound, upstream default): M-m mouse toggle,
+-- copy-mode marks (m/M), prompts (p/P), refresh (r), select-to-prompt
+-- (M-y/M-Y), Escape clear-selection (exit above is closest).
 
 --------------------------------------------------------------------------------
 -- Existing keymap below (unchanged).
@@ -86,8 +99,6 @@ rex.bind(leader("c"), "client.tab.new")
 rex.bind(leader(","), "client.tab.rename")
 rex.bind(leader("h"), "client.tab.previous")
 rex.bind(leader("l"), "client.tab.next")
-rex.bind("alt+left", "client.tab.previous")
-rex.bind("alt+right", "client.tab.next")
 rex.bind(leader("alt+h"), "client.tab.move.backward")
 rex.bind(leader("alt+l"), "client.tab.move.forward")
 rex.bind(leader("shift+7"), "client.tab.close")
@@ -123,10 +134,6 @@ rex.bind(leader("left"), "pane.focus.left")
 rex.bind(leader("right"), "pane.focus.right")
 rex.bind(leader("up"), "pane.focus.up")
 rex.bind(leader("down"), "pane.focus.down")
-rex.bind("shift+left", "pane.focus.left")
-rex.bind("shift+right", "pane.focus.right")
-rex.bind("shift+up", "pane.focus.up")
-rex.bind("shift+down", "pane.focus.down")
 rex.bind(leader("shift+left"), "pane.move.left")
 rex.bind(leader("shift+right"), "pane.move.right")
 rex.bind(leader("shift+up"), "pane.move.up")
@@ -174,10 +181,9 @@ rex.bind(leader("."), "pane.rename")
 -- screen: rex.bind("cmd+k", "pane.send_key", { key = "ctrl+l" })).
 
 -- Keyboard copy mode (Mac preview.32+): cursor through scrollback with vim
--- keys, yank without the mouse. Mirrors tmux copy mode: our tmux.conf uses
--- M-p, universal tmux default is prefix+[ (paste is prefix+]).
+-- keys, yank without the mouse. Mirrors tmux copy mode (bare alt+p lives in
+-- TMUX PARITY above): universal tmux default is prefix+[ (paste is prefix+]).
 -- Inside the mode the client's own keys apply; these rebind them here.
-rex.bind("alt+p", "pane.copy_mode.enter")
 rex.bind(leader("["), "pane.copy_mode.enter")
 rex.bind(leader("]"), "pane.paste")
 rex.bind("copy/escape", "pane.copy_mode.exit")
