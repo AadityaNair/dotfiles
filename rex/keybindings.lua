@@ -259,14 +259,78 @@ if APPLY_CLIENT_SETTINGS then
 end
 
 -- DISABLED DEFAULTS.
--- Nothing is unbound right now, deliberately: every default this file
--- shadows is already overridden by binding it above (a bind always wins
--- over the client's default for the same key -- no unbind needed first),
--- and keys we don't bind keep their default meaning or fall through to
--- the terminal, which is what we want.
--- Shipped defaults cannot be enumerated from the CLI (only the client
--- knows them; `rex keymap --request` needs the client's own request), so
--- nothing is unbound blindly. To neutralize a default later, add e.g.:
---   rex.unbind("cmd+k")                      -- key falls through to terminal
---   rex.unbind("cmd+t", "client.tab.new")    -- only when bound to that action
--- then re-check with: rex config check && rex -C Darkstar keymap
+-- Mirrors the live in-app removals in
+-- ~/Library/Application Support/com.superlogical.rex/Shortcuts/shortcuts.json
+-- (51 pairs; 50 unbound here, 1 skipped below) so a fresh machine matches
+-- this Mac: these keys fall through to the terminal. Targeted form
+-- (key + action) copies the app exactly; a bind above already wins over a
+-- default for the same key, so no unbind is needed where we rebind.
+-- Debug: rex config check && rex -C Darkstar keymap.
+
+-- Window / Session (frees cmd+n/w/r/k, shift+cmd+n/w).
+rex.unbind("shift+cmd+w", "client.window.close")
+rex.unbind("shift+cmd+n", "session.new")
+rex.unbind("cmd+r", "session.refresh")
+rex.unbind("cmd+n", "client.window.new")
+rex.unbind("cmd+n", "session.new")
+rex.unbind("shift+cmd+n", "client.window.new")
+rex.unbind("cmd+w", "pane.close")
+rex.unbind("cmd+w", "client.close")
+rex.unbind("cmd+k", "session.switch")
+rex.unbind("alt+cmd+n", "session.new.on_host")
+rex.unbind("cmd+enter", "pane.split.auto")
+
+-- Tabs (frees cmd+t, ctrl+tab, brackets; alt+cmd+w).
+rex.unbind("cmd+t", "client.tab.new")
+rex.unbind("alt+cmd+w", "client.tab.close")
+rex.unbind("ctrl+tab", "client.tab.next")
+rex.unbind("shift+cmd+[BracketRight]", "client.tab.next")
+rex.unbind("shift+cmd+]", "client.tab.next")
+rex.unbind("ctrl+shift+tab", "client.tab.previous")
+rex.unbind("shift+cmd+[BracketLeft]", "client.tab.previous")
+rex.unbind("shift+cmd+[", "client.tab.previous")
+
+-- Splits (frees cmd+d, shift+cmd+arrows/d).
+rex.unbind("shift+cmd+left", "pane.split.left")
+rex.unbind("cmd+d", "pane.split.right")
+rex.unbind("shift+cmd+right", "pane.split.right")
+rex.unbind("shift+cmd+up", "pane.split.up")
+rex.unbind("shift+cmd+d", "pane.split.down")
+rex.unbind("shift+cmd+down", "pane.split.down")
+
+-- Focus / Move / Zoom / Float (frees alt+cmd+arrows/enter, alt+shift+cmd+arrows).
+-- Note: bare alt+left/right for pane.send_key are freed so the binds above
+-- can use those keys for tab.previous/next.
+rex.unbind("alt+right", "pane.send_key")
+rex.unbind("alt+left", "pane.send_key")
+rex.unbind("cmd+]", "pane.focus_next")
+rex.unbind("cmd+[", "pane.focus_previous")
+rex.unbind("alt+cmd+[", "client.navigate.back")
+rex.unbind("alt+cmd+]", "client.navigate.forward")
+rex.unbind("alt+cmd+left", "pane.focus.left")
+rex.unbind("alt+cmd+right", "pane.focus.right")
+rex.unbind("alt+cmd+up", "pane.focus.up")
+rex.unbind("alt+cmd+down", "pane.focus.down")
+rex.unbind("alt+shift+cmd+left", "pane.move.left")
+rex.unbind("alt+shift+cmd+right", "pane.move.right")
+rex.unbind("alt+shift+cmd+up", "pane.move.up")
+rex.unbind("alt+shift+cmd+down", "pane.move.down")
+rex.unbind("shift+cmd+enter", "pane.zoom")
+rex.unbind("alt+cmd+enter", "pane.float")
+
+-- Updates (frees shift+cmd+u).
+rex.unbind("shift+cmd+u", "client.update.accept")
+rex.unbind("alt+shift+cmd+u", "client.update.accept_when_idle")
+
+-- Go to (frees shift+cmd+g for find.previous above).
+rex.unbind("shift+cmd+g", "pane.go_to_directory")
+
+-- Sidebar / Toolbar chrome (frees cmd+/, cmd+., alt+cmd+f, shift+cmd+s, etc.).
+-- Note: cmd+= for font.increase is NOT unbound here: it is rebound above for
+-- the same action (a bind wins over the default, so unbinding first is redundant).
+rex.unbind("cmd+/", "client.sidebar.toggle")
+rex.unbind("cmd+.", "client.sidebar.activity.toggle")
+rex.unbind("alt+cmd+f", "client.sidebar.filter.focus")
+rex.unbind("shift+cmd+s", "client.tab_style.toggle")
+rex.unbind("alt+cmd+t", "client.toolbar.reveal")
+rex.unbind("alt+shift+cmd+t", "client.pane_header.reveal")
