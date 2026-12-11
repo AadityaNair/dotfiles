@@ -5,12 +5,12 @@ return {
     { action = "client.setting.interface.appearance.scheme", args = { value = "auto" } },
     { action = "client.setting.interface.appearance.style", args = { value = "glass" } },
     { action = "client.setting.interface.appearance.tint", args = { value = true } },
-    { action = "client.setting.interface.appearance.glass", args = { value = false } },
 
-    -- Toolbar / Tabs.
+    -- Toolbar / Tabs / Closing.
     { action = "client.setting.interface.toolbar.layout", args = { value = "above" } },
     { action = "client.setting.interface.toolbar.auto_hide_toolbar", args = { value = "always_show" } },
     { action = "client.setting.interface.tab_behavior.fill", args = { value = false } },
+    { action = "client.setting.interface.tab_closing.last_tab", args = { value = "close_session" } },
     { action = "client.setting.interface.tabs.color", args = { value = "active_panes" } },
     { action = "client.setting.interface.tabs.shell_icon_theme", args = { value = "theme" } },
     { action = "client.setting.interface.tabs.count", args = { value = 2 } },
@@ -28,13 +28,15 @@ return {
     { action = "client.setting.interface.active_panes.active_border_color", args = { value = "accent" } },
     { action = "client.setting.interface.active_panes.active_border_opacity", args = { value = 1 } },
     { action = "client.setting.interface.active_panes.active_border_animation", args = { value = "fade" } },
-    { action = "client.setting.interface.active_panes.fade", args = { value = "off" } },
-    { action = "client.setting.interface.active_panes.inactive_window", args = { value = false } },
 
-    -- Splits & Focus / Gestures / Animation.
+    -- Inactive Panes (opacity 0-1; 1 = fully opaque, no fade).
+    { action = "client.setting.interface.inactive_panes.content_opacity", args = { value = 1 } },
+    { action = "client.setting.interface.inactive_panes.surface_opacity", args = { value = 1 } },
+
+    -- Splits & Focus / Trackpad / Animation.
     { action = "client.setting.interface.splits_focus.autobalance", args = { value = true } },
     { action = "client.setting.interface.splits_focus.focus_follows_mouse", args = { value = true } },
-    { action = "client.setting.interface.gestures.use_gestures", args = { value = true } },
+    { action = "client.setting.interface.keyboard_trackpad.use_gestures", args = { value = true } },
     { action = "client.setting.interface.animation.style", args = { value = "natural" } },
 
     -- Window (sidebar_text_size is points; swipe: swipe|option_swipe|off).

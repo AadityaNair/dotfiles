@@ -12,9 +12,15 @@
 -- (needs a connected client with Remote Control on -- it is on here).
 --
 -- Coverage: all 85 client.setting.* actions reported by
---   rex -C Darkstar actions --json   (Rex 0.1.0-preview.35). Values were
--- picked up from this Mac where observable; the rest are factory
+--   rex -C Darkstar actions --json   (Rex 1.0.1-preview.2). Values were
+-- picked up from this Mac where observable (Workspace.* in
+-- ~/Library/Preferences/com.superlogical.rex.plist); the rest are factory
 -- defaults -- verify in Settings UI before applying to a fresh machine.
+-- Since 0.1.0-preview.35: added inactive_panes.content_opacity,
+-- inactive_panes.surface_opacity, tab_closing.last_tab; renamed
+-- gestures.use_gestures -> keyboard_trackpad.use_gestures; removed
+-- appearance.glass, active_panes.fade, active_panes.inactive_window,
+-- developer.experimental.quick_terminal (graduated to UI-only).
 
 -- Ordered: one module per Settings screen. Each module returns a plain
 -- list of settings.
