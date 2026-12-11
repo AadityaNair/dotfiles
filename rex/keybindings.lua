@@ -176,6 +176,10 @@ rex.bind("cmd+g", "client.find.next")
 rex.bind("shift+cmd+g", "client.find.previous")
 rex.bind(leader("u"), "client.scroll.page_up")
 rex.bind(leader("d"), "client.scroll.page_down")
+-- client.scroll.top/bottom: skipped (unbound upstream; use page_up/down or
+-- copy mode g/shift+g for history top/bottom instead).
+-- client.scroll.lines/pages: skipped (require a count arg; page_up/down above
+-- cover paging without args, upstream default).
 rex.bind(leader("j"), "client.prompt.next")
 rex.bind(leader("k"), "client.prompt.previous")
 rex.bind(leader("b"), "client.navigate.back")
@@ -228,6 +232,9 @@ rex.bind(leader("shift+2"), "client.debug.copy")
 rex.bind(leader("shift+3"), "client.version.copy")
 rex.bind(leader("shift+6"), "client.agents.setup")
 rex.bind(leader("/"), "client.palette.toggle")
+-- client.key_hints.show: skipped (sequence hints show automatically via
+-- settings terminal.keyboard.sequence_hints=true; manual show left unbound,
+-- upstream default).
 rex.bind(leader("shift+l"), "client.quick_look")
 rex.bind(leader("'"), "client.close")
 rex.bind(leader(";"), "client.notice.dismiss")
@@ -235,7 +242,8 @@ rex.bind("f12", "client.visibility.toggle")
 rex.bind(leader("ctrl+r"), "client.server.restart")
 -- Skipped setup-time chrome (done once in the app UI, not repeat-use):
 -- client.config.copy_path, client.config.reload, client.onboarding,
--- client.pair_device, client.permissions, client.shortcuts.edit.
+-- client.pair_device, client.permissions, client.shortcuts.edit,
+-- client.settings (opens Settings UI).
 -- client.mode.enter/exit/exit_all: skipped (key modes were removed).
 -- client.key.forward: skipped (scripting aid for rex.send-key flows).
 -- client.url.open: skipped (requires a URL).
