@@ -11,6 +11,7 @@
 --   alt+s/r session.new/rename, alt+up/down session.next/previous,
 --   alt+a/w tab.new/rename, alt+right/left tab.next/previous (also bound here),
 --   alt+\/- split.right/down, alt+. zoom, shift+cmd+[ host.switch,
+--   shift+left/right/up/down focus (also bound here), shift+enter float,
 --   F10 quick terminal summon, F12 visibility (also bound here).
 -- Deliberately NOT rebound here: cmd+t/w/d/n/r etc. were unbound in the app
 -- (see the removals in .../com.superlogical.rex/Shortcuts/shortcuts.json)
