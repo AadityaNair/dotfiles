@@ -28,6 +28,43 @@ local function leader(key)
     return "ctrl+a>" .. key
 end
 
+-- TMUX PARITY (tmux prefix C-a == leader ctrl+a above; tmux -n = bare key).
+-- New binds live here, grouped like keybindings.tmux; the rest of this file
+-- is unchanged below the divider. Covered elsewhere, not rebound here:
+-- bare alt+s/r/a/w/arrows/\/-/. and shift+cmd+[ and F10 via in-app
+-- shortcuts (see header); shift+arrows, alt+right/left, F12 also bound
+-- below (same action, both work); alt+p / leader+[/] / copy-mode / / n N
+-- via their sections below.
+-- Divergences a tmux user should know (config cannot override in-app keys):
+-- tmux M-Up/M-Down = prev/next session is inverted in-app
+-- (alt+up=next, alt+down=previous); tmux prefix+r (reload config) is
+-- leader+r = session.refresh here (reload via `rex config reload`);
+-- tmux F11 (copy-mode) stays host.switch here (copy-mode via alt+p).
+
+-- Sessions / prefix.
+rex.bind(leader("ctrl+a"), "pane.send_key", { key = "ctrl+a" }) -- tmux send-prefix (prefix C-a twice).
+
+-- Windows (tabs in Rex).
+rex.bind("shift+f7", "client.tab.move.backward") -- tmux S-F7 swap-window left.
+rex.bind("shift+f9", "client.tab.move.forward") -- tmux S-F9 swap-window right.
+
+-- Panes (tmux bare keys already live via in-app: alt+\/- split,
+-- shift+arrows focus, alt+. zoom; leader aliases below).
+
+-- Copy mode (tmux copy-mode-vi).
+rex.bind("copy/space", "pane.copy_mode.select", { mode = "char" }) -- tmux Space begin-selection.
+rex.bind("copy/ctrl+v", "pane.copy_mode.select", { mode = "block" }) -- tmux v rectangle-toggle (vim blockwise).
+rex.bind("copy/q", "pane.copy_mode.exit") -- tmux q cancel.
+rex.bind("copy/enter", "pane.copy_mode.yank") -- tmux Enter copy-selection-and-cancel.
+-- No Rex equivalent (left unbound, upstream default): M-] synchronize-panes,
+-- M-l next-layout (pane.balance below evens splits; not the same),
+-- M-m mouse toggle, copy-mode marks (m/M), prompts (p/P), refresh (r),
+-- M-y/M-Y select-to-prompt, Escape clear-selection (exit above is closest).
+
+--------------------------------------------------------------------------------
+-- Existing keymap below (unchanged).
+--------------------------------------------------------------------------------
+
 -- Sessions.
 rex.bind("ctrl+s", "session.switch")
 rex.bind(leader("s"), "session.switch")
