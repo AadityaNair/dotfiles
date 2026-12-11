@@ -2,7 +2,7 @@
 
 return {
     -- In-App + macOS.
-    { action = "client.setting.notifications.overview.position", args = { value = "bottom-right" } },
+    { action = "client.setting.notifications.overview.position", args = { value = "bottom_right" } },
     { action = "client.setting.notifications.macos.terminal_notifications", args = { value = true } },
 
     -- Program Activity.

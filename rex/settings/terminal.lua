@@ -37,7 +37,7 @@ return {
 
     -- Links / Path Browser / Titles / Shell (custom_schemes: ask|always|never).
     { action = "client.setting.terminal.links.custom_schemes", args = { value = "ask" } },
-    { action = "client.setting.terminal.path_browser.recent_paths", args = { value = true } },
+    { action = "client.setting.terminal.path_browser.recent_paths", args = { value = false } },
     { action = "client.setting.terminal.titles.prefer_generated", args = { value = false } },
     { action = "client.setting.terminal.shell.command", args = { value = "" } },
 }

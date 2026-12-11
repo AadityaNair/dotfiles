@@ -9,7 +9,9 @@
 -- them into SETTINGS and applies them in apply_settings below. Run it with
 -- the bound key, or:
 --   rex do apply_settings
--- (needs a connected client with Remote Control on -- it is on here).
+-- (needs a connected client with Remote Control on -- currently OFF on
+-- this Mac (rex.client.remoteControl = false); turn it on in Settings >
+-- General to run apply_settings).
 --
 -- Coverage: all 85 client.setting.* actions reported by
 --   rex -C Darkstar actions --json   (Rex 1.0.1-preview.2). Values were
