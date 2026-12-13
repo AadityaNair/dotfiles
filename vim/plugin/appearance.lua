@@ -20,7 +20,6 @@ local function setup_ui()
     vim.pack.add({
         gh_url("folke/todo-comments.nvim"), -- TODO: Replace with simple code.
         gh_url("nvim-lualine/lualine.nvim"), -- TODO: Replace with custom statusline
-        gh_url("akinsho/bufferline.nvim"),
         gh_url("nvim-tree/nvim-web-devicons"),
     })
 
@@ -38,10 +37,6 @@ local function setup_ui()
             lualine_y = { "progress" },
             lualine_z = { "location" },
         },
-    })
-
-    require("bufferline").setup({
-        options = { always_show_bufferline = false },
     })
 
     vim.opt.cmdheight = 0
