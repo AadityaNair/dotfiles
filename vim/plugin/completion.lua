@@ -1,12 +1,12 @@
 local gh_url = require("common").gh_url
 vim.pack.add({
-    gh_url("xzbdmw/colorful-menu.nvim"), -- TODO: Blink does the job apparently.
+    gh_url("xzbdmw/colorful-menu.nvim"),
     gh_url("saghen/blink.lib"),
     gh_url("saghen/blink.cmp"),
 })
 
--- TODO: Setting this to true conflicts with blink.cmp. Research more.
 -- TODO: Maybe we don't even need blink? https://justinhj.github.io/2026/04/06/refreshing-your-neovim-config-for-0-12-0.html
+-- NOTE: Only 4 things stop us from using nvim builtin completions: ghost-text, auto-signature help, typo resistant fuzzy and colorful-menu
 vim.o.autocomplete = false
 
 -- NOTE: Moving to v2 means we are currently using the lua implementation of fuzzy finder. There are no tags in v2
