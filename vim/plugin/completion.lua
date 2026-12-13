@@ -33,7 +33,7 @@ vim.api.nvim_create_autocmd("UIEnter", {
                 },
                 completion = {
                     documentation = { auto_show = false },
-                    ghost_text = { enabled = true, show_with_menu = false },
+                    ghost_text = { enabled = true, show_with_menu = false, show_first_line_only = true },
                     list = { selection = { preselect = false, auto_insert = true } },
                     keyword = { range = "full" },
                     menu = {
@@ -62,7 +62,7 @@ vim.api.nvim_create_autocmd("UIEnter", {
                     default = { "lsp", "path", "snippets", "buffer" },
                 },
                 fuzzy = { implementation = "prefer_rust" },
-                signature = { enabled = true },
+                signature = { enabled = true, window = { show_documentation = true } },
             })
         end)
     end,
