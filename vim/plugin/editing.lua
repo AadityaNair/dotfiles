@@ -26,6 +26,7 @@ vim.api.nvim_create_autocmd("FileType", {
     end,
 })
 
+-- TODO: Make undotree actually easy to use/understand
 vim.keymap.set("n", "u", function()
     vim.cmd.packadd("nvim.undotree")
     vim.cmd.Undotree()

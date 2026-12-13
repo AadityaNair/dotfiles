@@ -4,6 +4,13 @@
 
 -- TODO: Review the configuration/plugins. Consider vendoring
 -- TODO: TODO colours for flexoki matches the key
+-- TODO: (0.13) Maybe move some functions vim.async() ?
+-- TODO: (0.13) Add multicursor support
+-- TODO: (0.13) Dir plugin ?
+-- TODO: Maybe update title as we change files?
+-- TODO: (0.13) Enable `autoread` on buffers.
+-- TODO: (0.13) Use vim to display images now?
+-- TODO: (0.13) Start using packspec with vim.pack
 vim.loader.enable() -- Performance dark magic: https://github.com/neovim/neovim/pull/22668
 
 if vim.fn.has("macunix") == 1 and vim.env.TERM_PROGRAM == "Ghostty" then

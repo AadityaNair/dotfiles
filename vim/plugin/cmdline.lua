@@ -1,5 +1,6 @@
 -- NOTE: If UI2 cmdline causes too many problems, fall back to
 -- rachartier/tiny-cmdline.nvim (cmdline).
+-- TODO: Maybe review above code and imoprt any useful changes?
 
 -- Guard: if this file is sourced more than once (e.g. :source, config reload),
 -- the monkey-patch would wrap an already-wrapped function, causing duplicate
